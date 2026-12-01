@@ -9,8 +9,8 @@
 class Ctcli < Formula
   desc "Command-line client for Cathedral sandboxes, Boxes and Workers"
   homepage "https://cathedral.computer"
-  url "https://cathedral.computer/ctcli/ctcli-0.6.2-py3-none-any.whl"
-  sha256 "25413123edd9d4157621b6729b42268f001ee7decdb12bc61940e2e42890da26"
+  url "https://cathedral.computer/ctcli/ctcli-0.6.6-py3-none-any.whl"
+  sha256 "de1db44c2a1439448ffe2e1b3b2e6df9a1798e6f96e41b699035fd132c5db074"
 
   depends_on "python@3.14"
 
