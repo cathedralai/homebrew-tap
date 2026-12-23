@@ -9,8 +9,8 @@
 class Ctcli < Formula
   desc "Command-line client for Cathedral sandboxes, Boxes and Workers"
   homepage "https://cathedral.computer"
-  url "https://cathedral.computer/ctcli/ctcli-0.6.2-py3-none-any.whl"
-  sha256 "25413123edd9d4157621b6729b42268f001ee7decdb12bc61940e2e42890da26"
+  url "https://cathedral.computer/ctcli/ctcli-0.7.0-py3-none-any.whl"
+  sha256 "8859ed2d78f0b7b3034658f4c83821382533a90409cfc1312c7b821939d672ef"
 
   depends_on "python@3.14"
 
@@ -21,10 +21,13 @@ class Ctcli < Formula
     # cryptography from PyPI: sealed exec and files (AB#800) and receipt verify (AB#557).
     system python, "-m", "pip", "install", "--upgrade", "-t", libexec, "cryptography>=42"
     (bin/"ctcli").write_env_script python, "-m ctcli", PYTHONPATH: libexec
+    # Same client under its second name, as in the wheel since 0.7.0.
+    (bin/"cathedral").write_env_script python, "-m ctcli", PYTHONPATH: libexec
   end
 
   test do
     assert_match "ctcli #{version}", shell_output("#{bin}/ctcli --version")
+    assert_match "ctcli #{version}", shell_output("#{bin}/cathedral --version")
     output = shell_output("#{bin}/ctcli --json sandbox catalog", 1)
     assert_match "auth_required", output
     system formula_opt_bin("python@3.14")/"python3.14", "-c",
